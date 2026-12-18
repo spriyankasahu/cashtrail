@@ -1,0 +1,6 @@
+{
+  "name": "ClearLedger",
+  "description": "Offline-first personal and business finance tracker with multi-account balances, interactive Recharts analytics, budgets, planned payments, CSV import/export, and PostgreSQL cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

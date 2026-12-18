@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="cashtrail-icon-bg" x1="0" y1="512" x2="512" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#047857" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+  </defs>
+
+  <!-- Original Emerald Gradient Squircle -->
+  <rect width="512" height="512" rx="116" fill="url(#cashtrail-icon-bg)" />
+
+  <!-- Original Folded Ledger Shield Emblem -->
+  <path
+    d="M236 394 H154 C132 394 118 380 118 360 V148 C118 124 136 108 160 108 H352 C376 108 394 124 394 148 V310 C394 332 378 346 356 346 H338 L256 396 L166 344 H146"
+    stroke="#FFFFFF"
+    stroke-width="26"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Crisp Bold Geometric Indian Rupee Symbol (₹) -->
+  <g fill="#FFFFFF">
+    <polygon points="204,180 318,180 306,202 204,202" />
+    <polygon points="204,218 318,218 306,240 204,240" />
+    <path
+      d="M226 196 H244 C272 196 290 212 290 238 C290 264 270 282 238 286 L292 346 H260 L206 286 V264 H234 C254 264 264 254 264 240 C264 226 254 216 234 216 H226 Z"
+    />
+  </g>
+</svg>
