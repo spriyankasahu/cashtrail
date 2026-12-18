@@ -787,7 +787,7 @@ export function RecordsView() {
                 </button>
               </div>
             </div>
-            <div className="flex-1 min-h-0 p-5 overflow-y-auto ios-scroll">{filterFormContent}</div>
+            <div className="flex-1 min-h-0 min-w-0 p-5 overflow-y-auto overflow-x-hidden ios-scroll">{filterFormContent}</div>
             <div className="shrink-0 p-4 border-t border-slate-100 dark:border-slate-800 pb-safe bg-white/95 dark:bg-slate-900/95 ios-vibrancy">
               <button
                 type="button"

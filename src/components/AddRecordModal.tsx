@@ -452,10 +452,10 @@ export function AddRecordModal() {
         </div>
 
         {/* Two-Pane Scrollable Form Body + Pinned Non-Scrolling Mobile Footer */}
-        <form onSubmit={handleSubmit} className="flex-1 min-h-0 flex flex-col overflow-hidden">
-          <div className="flex-1 min-h-0 overflow-y-auto ios-scroll grid grid-cols-1 md:grid-cols-12">
+        <form onSubmit={handleSubmit} className="w-full min-w-0 flex-1 min-h-0 flex flex-col overflow-hidden">
+          <div className="w-full min-w-0 flex-1 min-h-0 overflow-y-auto overflow-x-hidden ios-scroll grid grid-cols-1 md:grid-cols-12">
             {/* Left Primary Column */}
-            <div className="md:col-span-6 bg-[#F4F6F8] dark:bg-slate-950/60 p-4 sm:p-5 md:p-6 space-y-4">
+            <div className="min-w-0 max-w-full md:col-span-6 bg-[#F4F6F8] dark:bg-slate-950/60 p-4 sm:p-5 md:p-6 space-y-4">
             {/* Color-Coded Segmented Switch: Expense (Red) | Income (Emerald) | Transfer (Blue) */}
             <div className="grid grid-cols-3 p-1 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
               {(['expense', 'income', 'transfer'] as const).map((tabType) => {
@@ -544,12 +544,12 @@ export function AddRecordModal() {
 
             {/* Template Selector */}
             {!editingRecord && templates.length > 0 && (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 min-w-0 max-w-full">
                 <select
                   aria-label="Select template"
                   value={selectedTemplateId}
                   onChange={(e) => applyTemplate(e.target.value)}
-                  className="flex-1 h-11 px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="flex-1 min-w-0 max-w-full h-11 px-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 >
                   <option value="">Quick fill from template...</option>
                   {templates.map((tpl) => (
@@ -596,7 +596,7 @@ export function AddRecordModal() {
                   </button>
                 </div>
               ) : (
-                <div className="relative flex items-center">
+                <div className="relative flex items-center min-w-0 max-w-full">
                   {selectedAccount && (
                     <span
                       className="absolute left-2.5 w-7 h-7 rounded-md text-white inline-flex items-center justify-center pointer-events-none"
@@ -609,7 +609,7 @@ export function AddRecordModal() {
                     id="record-account"
                     value={accountId}
                     onChange={(e) => setAccountId(e.target.value)}
-                    className="w-full h-11 pl-11 pr-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full min-w-0 max-w-full h-11 pl-11 pr-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                   >
                     {activeAccounts.map((acc) => (
                       <option key={acc.id} value={acc.id}>
@@ -669,7 +669,7 @@ export function AddRecordModal() {
               <label htmlFor="record-category" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                 Category <span className="text-rose-500">*</span>
               </label>
-              <div className="relative flex items-center">
+              <div className="relative flex items-center min-w-0 max-w-full">
                 {(() => {
                   const cat = categories.find((c) => c.id === categoryId);
                   return cat ? (
@@ -686,7 +686,7 @@ export function AddRecordModal() {
                     setManualCategoryPicked(true);
                     setRuleBanner(null);
                   }}
-                  className="w-full h-11 pl-11 pr-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full min-w-0 max-w-full h-11 pl-11 pr-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-medium text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 >
                   <option value="">Choose category</option>
                   {categories.map((cat) => (
@@ -709,8 +709,8 @@ export function AddRecordModal() {
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                 Labels
               </label>
-              <div className="flex items-start gap-2">
-                <div className="flex-1 min-h-[44px] p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex flex-wrap gap-1.5 items-center">
+              <div className="flex items-start gap-2 min-w-0 max-w-full">
+                <div className="flex-1 min-w-0 min-h-[44px] p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex flex-wrap gap-1.5 items-center">
                   {labels.map((lbl) => {
                     const active = selectedLabels.includes(lbl.id);
                     return (
@@ -749,7 +749,7 @@ export function AddRecordModal() {
                 </button>
               </div>
               {addingLabel && (
-                <div className="mt-2 flex gap-2">
+                <div className="mt-2 flex gap-2 min-w-0 max-w-full">
                   <input
                     type="text"
                     placeholder="New label name..."
@@ -761,7 +761,7 @@ export function AddRecordModal() {
                         void handleCreateInlineLabel();
                       }
                     }}
-                    className="flex-1 h-10 px-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white"
+                    className="flex-1 min-w-0 h-10 px-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-white"
                   />
                   <button
                     type="button"
@@ -775,18 +775,18 @@ export function AddRecordModal() {
             </div>
 
             {/* Date & Time */}
-            <div>
+            <div className="min-w-0 max-w-full">
               <label htmlFor="record-datetime" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                 Date &amp; Time
               </label>
-              <div className="relative">
-                <Calendar className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <div className="relative min-w-0 max-w-full overflow-hidden rounded-lg">
+                <Calendar className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
                 <input
                   id="record-datetime"
                   type="datetime-local"
                   value={dateTimeStr}
                   onChange={(e) => setDateTimeStr(e.target.value)}
-                  className="w-full h-11 pl-10 pr-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="block w-full min-w-0 max-w-full box-border appearance-none h-11 pl-10 pr-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
             </div>
@@ -844,7 +844,7 @@ export function AddRecordModal() {
 
           {/* Right Column: Other Details */}
           <div
-            className={`md:col-span-6 bg-white dark:bg-slate-900 p-5 md:p-6 space-y-4 ${
+            className={`min-w-0 max-w-full md:col-span-6 bg-white dark:bg-slate-900 p-4 sm:p-5 md:p-6 space-y-4 ${
               mobileShowDetails ? 'block' : 'hidden md:block'
             }`}
           >

@@ -126,7 +126,7 @@ export function AddAccountModal() {
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex-1 min-h-0 overflow-y-auto ios-scroll p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="w-full min-w-0 flex-1 min-h-0 overflow-y-auto overflow-x-hidden ios-scroll p-5 sm:p-6 space-y-4">
           <div>
             <label htmlFor="acc-name" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
               Account Name *

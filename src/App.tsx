@@ -359,7 +359,7 @@ function CashTrailShell() {
     >
       {/* Responsive Top Bar with iOS Mobile Title & Back Navigation */}
       <header className={`shrink-0 sm:sticky sm:top-0 z-30 pt-safe transition-colors duration-200 select-none ${ui.headerBg}`}>
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-[52px] md:h-14 flex items-center justify-between gap-2 sm:gap-6 relative">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-[52px] md:h-14 flex items-center justify-between gap-2 sm:gap-6">
           {/* Zone 1: Mobile iOS Back + Brand Wordmark */}
           <div className="flex items-center gap-1.5 min-w-0 shrink-0">
             {activeTab !== 'dashboard' ? (
@@ -370,7 +370,7 @@ function CashTrailShell() {
                   setActiveTab('dashboard');
                 }}
                 aria-label="Back to Home"
-                className="sm:hidden min-h-[44px] -ml-2 px-1.5 inline-flex items-center gap-0.5 text-[#009965] dark:text-emerald-400 text-[15px] font-medium active:opacity-60 transition-opacity cursor-pointer"
+                className="sm:hidden min-h-[44px] -ml-2 px-1.5 inline-flex items-center gap-0.5 text-[#009965] dark:text-emerald-400 text-[15px] font-medium active:opacity-60 transition-opacity shrink-0 cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" strokeWidth={2.3} />
                 <span>Home</span>
@@ -389,9 +389,9 @@ function CashTrailShell() {
             </button>
           </div>
 
-          {/* Mobile Centered iOS Navigation Title on Sub-Views */}
+          {/* Mobile Flex-Centered iOS Navigation Title on Sub-Views (never overlaps right controls) */}
           {activeTab !== 'dashboard' && (
-            <div className="sm:hidden pointer-events-none absolute left-1/2 -translate-x-1/2 max-w-[44%] truncate text-[15px] font-semibold font-display tracking-tight">
+            <div className="sm:hidden flex-1 min-w-0 px-1 text-center truncate text-[15px] font-semibold font-display tracking-tight">
               {TAB_TITLES[activeTab]}
             </div>
           )}
@@ -416,13 +416,15 @@ function CashTrailShell() {
           </nav>
 
           {/* Zone 3: UI Style Picker + Primary Action + Account Menu */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <select
               aria-label="UI design style"
               title="Switch UI design style"
               value={uiStyle}
               onChange={(e) => setUiStyle(e.target.value as UiStyleId)}
-              className={`h-8 sm:h-9 px-2 sm:px-2.5 text-xs font-medium cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500 max-w-[144px] sm:max-w-none ${ui.inputBase}`}
+              className={`h-8 sm:h-9 px-2 sm:px-2.5 text-xs font-medium cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
+                activeTab !== 'dashboard' ? 'max-w-[108px]' : 'max-w-[136px]'
+              } sm:max-w-none ${ui.inputBase}`}
             >
               {UI_STYLE_OPTIONS.map((opt) => (
                 <option key={opt.id} value={opt.id}>
@@ -605,7 +607,7 @@ function CashTrailShell() {
 
         <main
           ref={mainScrollRef}
-          className={`flex-1 min-w-0 min-h-0 overflow-y-auto ios-scroll sm:overflow-visible px-4 sm:px-6 pb-8 sm:pb-10 ${uiStyle === 'compact' ? 'pt-3.5 sm:pt-4' : 'pt-5 sm:pt-7'}`}
+          className={`flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-hidden ios-scroll sm:overflow-visible px-4 sm:px-6 pb-8 sm:pb-10 ${uiStyle === 'compact' ? 'pt-3.5 sm:pt-4' : 'pt-5 sm:pt-7'}`}
         >
           {/* Non-intrusive Offline Banner when disconnected */}
           {!isOnline && (

@@ -171,9 +171,9 @@ export function AnalyticsView() {
   };
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 pb-6">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 pb-6 min-w-0">
       {/* Left Filter Sidebar */}
-      <aside className={`lg:col-span-3 ${ui.card} ${ui.cardPad} h-fit space-y-4`}>
+      <aside className={`min-w-0 lg:col-span-3 ${ui.card} ${ui.cardPad} h-fit space-y-4`}>
         <h1 className="text-xl font-bold font-display">
           Analytics
         </h1>
@@ -251,7 +251,7 @@ export function AnalyticsView() {
       </aside>
 
       {/* Right Main Analytics Viewport */}
-      <section className="lg:col-span-9 space-y-4">
+      <section className="min-w-0 lg:col-span-9 space-y-4">
         {/* Period Controls + Sub-Navigation */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
@@ -313,34 +313,34 @@ export function AnalyticsView() {
         {subTab === 'report' && (
           <div className="space-y-4">
             <div className={`${ui.card} overflow-hidden`}>
-              <div className={`grid grid-cols-12 px-5 py-3 border-b border-slate-100 dark:border-zinc-800 text-xs font-bold ${ui.mutedText}`}>
-                <div className="col-span-6" />
-                <div className="col-span-3 text-right">{currLabel}</div>
-                <div className="col-span-3 text-right">{prevLabel}</div>
+              <div className={`grid grid-cols-[minmax(0,1fr)_5.75rem_5.75rem] sm:grid-cols-12 items-end gap-x-2 sm:gap-x-3 px-3.5 sm:px-5 py-3 border-b border-slate-100 dark:border-zinc-800 text-[11px] sm:text-xs font-bold ${ui.mutedText}`}>
+                <div className="sm:col-span-6" />
+                <div className="sm:col-span-3 text-right leading-tight">{currLabel}</div>
+                <div className="sm:col-span-3 text-right leading-tight">{prevLabel}</div>
               </div>
-              <div className="grid grid-cols-12 px-5 py-3.5 bg-slate-50/70 dark:bg-zinc-800/40 text-sm font-bold">
-                <div className="col-span-6">Total Income</div>
-                <div className="col-span-3 text-right font-mono tabular-nums text-emerald-600 dark:text-emerald-400">
+              <div className="grid grid-cols-[minmax(0,1fr)_5.75rem_5.75rem] sm:grid-cols-12 items-center gap-x-2 sm:gap-x-3 px-3.5 sm:px-5 py-3.5 bg-slate-50/70 dark:bg-zinc-800/40 text-xs sm:text-sm font-bold">
+                <div className="sm:col-span-6 min-w-0 truncate">Total Income</div>
+                <div className="sm:col-span-3 text-right font-mono tabular-nums whitespace-nowrap text-emerald-600 dark:text-emerald-400">
                   {formatMinor(reportData.currIncomeTotal, cur)}
                 </div>
-                <div className={`col-span-3 text-right font-mono tabular-nums ${ui.mutedText}`}>
+                <div className={`sm:col-span-3 text-right font-mono tabular-nums whitespace-nowrap ${ui.mutedText}`}>
                   {formatMinor(reportData.prevIncomeTotal, cur)}
                 </div>
               </div>
             </div>
 
             <div className={`${ui.card} overflow-hidden`}>
-              <div className={`grid grid-cols-12 px-5 py-3 border-b border-slate-100 dark:border-zinc-800 text-xs font-bold ${ui.mutedText}`}>
-                <div className="col-span-6" />
-                <div className="col-span-3 text-right">{currLabel}</div>
-                <div className="col-span-3 text-right">{prevLabel}</div>
+              <div className={`grid grid-cols-[minmax(0,1fr)_5.75rem_5.75rem] sm:grid-cols-12 items-end gap-x-2 sm:gap-x-3 px-3.5 sm:px-5 py-3 border-b border-slate-100 dark:border-zinc-800 text-[11px] sm:text-xs font-bold ${ui.mutedText}`}>
+                <div className="sm:col-span-6" />
+                <div className="sm:col-span-3 text-right leading-tight">{currLabel}</div>
+                <div className="sm:col-span-3 text-right leading-tight">{prevLabel}</div>
               </div>
-              <div className="grid grid-cols-12 px-5 py-3.5 bg-slate-50/70 dark:bg-zinc-800/40 text-sm font-bold border-b border-slate-100 dark:border-zinc-800">
-                <div className="col-span-6">Total Expense</div>
-                <div className="col-span-3 text-right font-mono tabular-nums text-rose-600 dark:text-rose-400">
+              <div className="grid grid-cols-[minmax(0,1fr)_5.75rem_5.75rem] sm:grid-cols-12 items-center gap-x-2 sm:gap-x-3 px-3.5 sm:px-5 py-3.5 bg-slate-50/70 dark:bg-zinc-800/40 text-xs sm:text-sm font-bold border-b border-slate-100 dark:border-zinc-800">
+                <div className="sm:col-span-6 min-w-0 truncate">Total Expense</div>
+                <div className="sm:col-span-3 text-right font-mono tabular-nums whitespace-nowrap text-rose-600 dark:text-rose-400">
                   {formatMinor(-reportData.currExpenseTotal, cur)}
                 </div>
-                <div className={`col-span-3 text-right font-mono tabular-nums ${ui.mutedText}`}>
+                <div className={`sm:col-span-3 text-right font-mono tabular-nums whitespace-nowrap ${ui.mutedText}`}>
                   {formatMinor(-reportData.prevExpenseTotal, cur)}
                 </div>
               </div>
@@ -351,18 +351,18 @@ export function AnalyticsView() {
                     key={row.category.id}
                     type="button"
                     onClick={() => drillIntoCategory(row.category.id)}
-                    className="w-full grid grid-cols-12 items-center px-5 py-3 text-left hover:bg-slate-50 dark:hover:bg-zinc-800/40 transition-colors cursor-pointer"
+                    className="w-full grid grid-cols-[minmax(0,1fr)_5.75rem_5.75rem] sm:grid-cols-12 items-center gap-x-2 sm:gap-x-3 px-3.5 sm:px-5 py-3 text-left hover:bg-slate-50 dark:hover:bg-zinc-800/40 transition-colors cursor-pointer"
                   >
-                    <div className="col-span-6 flex items-center gap-3 min-w-0">
+                    <div className="sm:col-span-6 flex items-center gap-2.5 sm:gap-3 min-w-0">
                       <CategoryIconCircle icon={row.category.icon} color={row.category.color} size="sm" />
-                      <span className="text-sm font-medium truncate">
+                      <span className="text-xs sm:text-sm font-medium truncate">
                         {row.category.name}
                       </span>
                     </div>
-                    <div className="col-span-3 text-right font-mono tabular-nums text-sm font-semibold">
+                    <div className="sm:col-span-3 text-right font-mono tabular-nums whitespace-nowrap text-xs sm:text-sm font-semibold">
                       {row.currMinor > 0 ? formatMinor(-row.currMinor, cur) : formatMinor(0, cur)}
                     </div>
-                    <div className={`col-span-3 text-right font-mono tabular-nums text-sm ${ui.mutedText}`}>
+                    <div className={`sm:col-span-3 text-right font-mono tabular-nums whitespace-nowrap text-xs sm:text-sm ${ui.mutedText}`}>
                       {row.prevMinor > 0 ? formatMinor(-row.prevMinor, cur) : formatMinor(0, cur)}
                     </div>
                   </button>

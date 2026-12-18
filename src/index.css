@@ -32,6 +32,12 @@
     textarea {
       font-size: 16px;
     }
+
+    input[type="date"],
+    input[type="datetime-local"] {
+      min-width: 0;
+      max-width: 100%;
+    }
   }
 
   h1, h2, h3, h4, .font-display {
