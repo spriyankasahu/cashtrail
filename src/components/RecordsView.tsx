@@ -637,10 +637,10 @@ export function RecordsView() {
 
                         <div className="min-w-0 flex-1 grid grid-cols-1 md:grid-cols-12 gap-0.5 md:gap-3 items-center">
                           <div className="md:col-span-3 min-w-0">
-                            <div className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                            <div className="text-[15px] sm:text-sm font-semibold text-slate-900 dark:text-white truncate leading-snug">
                               {cat?.name ?? 'Others'}
                             </div>
-                            <div className="md:hidden text-xs text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                            <div className="md:hidden text-[13px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                               {acc?.name}{rec.note || rec.payer ? ` · ${rec.note || rec.payer}` : ''}
                             </div>
                           </div>
@@ -676,7 +676,7 @@ export function RecordsView() {
 
                         <div className="text-right shrink-0 ml-1.5">
                           <div
-                            className={`text-sm font-bold font-mono tabular-nums ${
+                            className={`text-[15px] sm:text-sm font-bold font-mono tabular-nums tracking-[-0.02em] ${
                               rec.type === 'transfer'
                                 ? 'text-sky-600 dark:text-sky-400'
                                 : isPos
@@ -686,7 +686,7 @@ export function RecordsView() {
                           >
                             {formatMinor(isPos ? amtDisplay : -amtDisplay, cur, { showSign: true })}
                           </div>
-                          <div className="text-[11px] font-mono tabular-nums text-slate-400">
+                          <div className="text-[12px] sm:text-[11px] font-sans tabular-nums text-slate-400">
                             {toLocalTimeString(rec.occurredAt)}
                           </div>
                         </div>

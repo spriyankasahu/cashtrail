@@ -117,11 +117,13 @@ export function useVisualViewportBounds(
       setState({
         isMobile: true,
         keyboardOpen,
-        backdropStyle: {
-          top: `${Math.max(0, Math.round(vv.offsetTop))}px`,
-          height: `${Math.round(vv.height)}px`,
-          bottom: 'auto',
-        },
+        backdropStyle: keyboardOpen
+          ? {
+              top: `${Math.max(0, Math.round(vv.offsetTop))}px`,
+              height: `${Math.round(vv.height)}px`,
+              bottom: 'auto',
+            }
+          : undefined,
       });
     };
 

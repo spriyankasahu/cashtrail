@@ -18,7 +18,11 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useApp } from './AppContext.tsx';
-import { CategoryIconCircle } from './CategoryIcon.tsx';
+import {
+  CATEGORY_ICON_OPTIONS,
+  CategoryGlyph,
+  CategoryIconCircle,
+} from './CategoryIcon.tsx';
 import { getUiTokens } from './uiStyles.ts';
 import {
   deleteCategoryWithReassignLocal,
@@ -84,6 +88,7 @@ export function SettingsView() {
   // Custom category creation & reassignment delete
   const [newCatName, setNewCatName] = useState('');
   const [newCatColor, setNewCatColor] = useState('#0EA5E9');
+  const [newCatIcon, setNewCatIcon] = useState('tag');
   const [reassignDeleteId, setReassignDeleteId] = useState<string | null>(null);
   const [reassignTargetId, setReassignTargetId] = useState('');
 
@@ -107,7 +112,7 @@ export function SettingsView() {
       workspaceId: activeWorkspace.id,
       name: newCatName.trim(),
       color: newCatColor,
-      icon: 'tag',
+      icon: newCatIcon,
       isDefault: false,
       createdAt: nowIso,
       updatedAt: nowIso,
@@ -115,6 +120,7 @@ export function SettingsView() {
       version: 1,
     });
     setNewCatName('');
+    setNewCatIcon('tag');
     showToast('Custom category created.', 'success');
   };
 
@@ -436,28 +442,94 @@ export function SettingsView() {
               Categories
             </h2>
 
-            <form onSubmit={handleAddCategory} className="flex flex-wrap gap-2.5">
-              <input
-                required
-                type="text"
-                placeholder="New custom category name..."
-                value={newCatName}
-                onChange={(e) => setNewCatName(e.target.value)}
-                className={`flex-1 min-w-[200px] h-10 px-3 text-sm ${ui.inputBase}`}
-              />
-              <input
-                type="color"
-                aria-label="Category color"
-                value={newCatColor}
-                onChange={(e) => setNewCatColor(e.target.value)}
-                className={`w-11 h-10 p-1 cursor-pointer ${ui.inputBase}`}
-              />
-              <button
-                type="submit"
-                className={`px-4 h-10 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer ${ui.primaryCta}`}
-              >
-                <Plus className="w-4 h-4" /> Add Category
-              </button>
+            <form onSubmit={handleAddCategory} className="space-y-4 p-4 rounded-xl bg-slate-50/80 dark:bg-zinc-950/60 border border-slate-200/80 dark:border-zinc-800">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <CategoryIconCircle icon={newCatIcon} color={newCatColor} size="md" />
+                <input
+                  required
+                  type="text"
+                  placeholder="New custom category name..."
+                  value={newCatName}
+                  onChange={(e) => setNewCatName(e.target.value)}
+                  className={`flex-1 min-w-[180px] h-11 px-3 text-[16px] sm:text-sm ${ui.inputBase}`}
+                />
+                <input
+                  type="color"
+                  aria-label="Category color"
+                  value={newCatColor}
+                  onChange={(e) => setNewCatColor(e.target.value)}
+                  className={`w-11 h-11 p-1 cursor-pointer shrink-0 ${ui.inputBase}`}
+                />
+                <button
+                  type="submit"
+                  className={`w-full sm:w-auto px-4 h-11 text-sm sm:text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer ${ui.primaryCta}`}
+                >
+                  <Plus className="w-4 h-4" /> Add Category
+                </button>
+              </div>
+
+              <div>
+                <div className={`text-xs font-semibold mb-2 ${ui.mutedText}`}>
+                  Color
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  {[
+                    '#EF4444',
+                    '#F97316',
+                    '#F59E0B',
+                    '#10B981',
+                    '#0D9488',
+                    '#0EA5E9',
+                    '#2563EB',
+                    '#6366F1',
+                    '#A855F7',
+                    '#EC4899',
+                    '#64748B',
+                  ].map((swatch) => (
+                    <button
+                      key={swatch}
+                      type="button"
+                      onClick={() => setNewCatColor(swatch)}
+                      aria-label={`Select color ${swatch}`}
+                      style={{ backgroundColor: swatch }}
+                      className={`w-7 h-7 rounded-full transition-transform cursor-pointer ${
+                        newCatColor.toLowerCase() === swatch.toLowerCase()
+                          ? 'ring-2 ring-offset-2 ring-slate-900 dark:ring-white dark:ring-offset-zinc-950 scale-110'
+                          : 'hover:scale-105'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <div className={`text-xs font-semibold mb-2 ${ui.mutedText}`}>
+                  Icon — {CATEGORY_ICON_OPTIONS.find((opt) => opt.id === newCatIcon)?.label ?? 'General'}
+                </div>
+                <div className="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-10 gap-1.5">
+                  {CATEGORY_ICON_OPTIONS.map((opt) => {
+                    const selected = newCatIcon === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setNewCatIcon(opt.id)}
+                        title={opt.label}
+                        aria-label={`Select icon ${opt.label}`}
+                        aria-pressed={selected}
+                        className={`w-full min-h-[42px] rounded-xl inline-flex items-center justify-center border transition-all cursor-pointer ${
+                          selected
+                            ? 'text-white border-transparent shadow-sm scale-[1.04]'
+                            : 'bg-white dark:bg-zinc-900 text-slate-600 dark:text-zinc-300 border-slate-200/80 dark:border-zinc-800 hover:border-slate-400'
+                        }`}
+                        style={selected ? { backgroundColor: newCatColor } : undefined}
+                      >
+                        <CategoryGlyph icon={opt.id} className="w-[18px] h-[18px]" />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </form>
 
             <div className={`divide-y ${ui.borderDivider}`}>

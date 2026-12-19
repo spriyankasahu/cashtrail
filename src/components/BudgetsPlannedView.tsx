@@ -292,7 +292,7 @@ export function BudgetsPlannedView() {
               type="date"
               value={planDueDate}
               onChange={(e) => setPlanDueDate(e.target.value)}
-              className={`sm:col-span-4 w-full min-w-0 max-w-full box-border appearance-none h-10 px-2.5 font-mono text-xs ${ui.inputBase}`}
+              className={`sm:col-span-4 flex items-center w-full min-w-0 max-w-full box-border appearance-none h-10 px-2.5 font-sans tabular-nums text-[16px] sm:text-xs ${ui.inputBase}`}
             />
             <select
               value={planCatId}

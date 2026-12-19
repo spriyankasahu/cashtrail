@@ -2,12 +2,18 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "DM Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
+  html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
   html, body {
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
@@ -19,30 +25,59 @@
     touch-action: manipulation;
   }
 
-  /* Prevent iOS Safari from auto-zooming on inputs smaller than 16px
-     and keep mobile scrolling contained inside the app shell's main/sheet scrollers */
-  @media (max-width: 639px) {
-    html, body {
-      height: 100%;
-      overflow: hidden;
-    }
-
-    input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
-    select,
-    textarea {
-      font-size: 16px;
-    }
-
-    input[type="date"],
-    input[type="datetime-local"] {
-      min-width: 0;
-      max-width: 100%;
-    }
-  }
-
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
   }
+}
+
+/* Keep mobile scrolling contained inside the app shell's main/sheet scrollers
+   and enforce >= 16px on inputs outside @layer so Tailwind text-sm/text-xs
+   utilities cannot shrink inputs and trigger iOS Safari auto-zoom on focus. */
+@media (max-width: 639px) {
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not(.text-2xl):not(.text-3xl),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  input[type="date"],
+  input[type="datetime-local"] {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+/* Vertically center native iOS WebKit date & datetime-local text inside fixed-height inputs */
+input[type="date"],
+input[type="datetime-local"] {
+  display: flex;
+  align-items: center;
+  line-height: normal;
+}
+
+input[type="date"]::-webkit-date-and-time-value,
+input[type="datetime-local"]::-webkit-date-and-time-value {
+  text-align: left;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  min-height: 100%;
+}
+
+input[type="date"]::-webkit-datetime-edit,
+input[type="datetime-local"]::-webkit-datetime-edit,
+input[type="date"]::-webkit-datetime-edit-fields-wrapper,
+input[type="datetime-local"]::-webkit-datetime-edit-fields-wrapper {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  line-height: 1.2;
 }
 
 .tabular-nums {

@@ -1,22 +1,65 @@
 import React from 'react';
 import {
+  Baby,
   Banknote,
+  Briefcase,
   Building2,
   Bus,
   Car,
   CircleEllipsis,
+  Coffee,
   Coins,
   CreditCard,
+  Dumbbell,
+  Film,
+  Gift,
+  GraduationCap,
+  HeartPulse,
   Home,
   Landmark,
   Monitor,
+  PawPrint,
+  Plane,
   ShoppingBag,
+  ShoppingCart,
+  Smartphone,
   Sparkles,
+  Stethoscope,
   Tag,
   TrendingUp,
   Utensils,
+  Zap,
 } from 'lucide-react';
 import type { AccountType } from '../shared/types.ts';
+
+export const CATEGORY_ICON_OPTIONS: Array<{ id: string; label: string }> = [
+  { id: 'utensils', label: 'Food & Dining' },
+  { id: 'coffee', label: 'Coffee & Cafe' },
+  { id: 'shopping-cart', label: 'Groceries' },
+  { id: 'shopping-bag', label: 'Shopping' },
+  { id: 'home', label: 'Housing & Rent' },
+  { id: 'zap', label: 'Electricity & Bills' },
+  { id: 'smartphone', label: 'Phone & Internet' },
+  { id: 'monitor', label: 'Subscriptions' },
+  { id: 'bus', label: 'Public Transit' },
+  { id: 'car', label: 'Car & Fuel' },
+  { id: 'plane', label: 'Travel' },
+  { id: 'heart-pulse', label: 'Health' },
+  { id: 'stethoscope', label: 'Doctor & Medical' },
+  { id: 'baby', label: 'Kids & Family' },
+  { id: 'graduation-cap', label: 'Education' },
+  { id: 'dumbbell', label: 'Fitness' },
+  { id: 'film', label: 'Entertainment' },
+  { id: 'gift', label: 'Gifts' },
+  { id: 'paw-print', label: 'Pets' },
+  { id: 'sparkles', label: 'Personal Care' },
+  { id: 'briefcase', label: 'Work & Business' },
+  { id: 'landmark', label: 'Banking & Tax' },
+  { id: 'trending-up', label: 'Investments' },
+  { id: 'coins', label: 'Income' },
+  { id: 'tag', label: 'General' },
+  { id: 'circle-ellipsis', label: 'Other' },
+];
 
 export function CashTrailLogo({ size = 34 }: { size?: number }) {
   const uid = React.useId().replace(/:/g, '');
@@ -59,16 +102,44 @@ export function CategoryGlyph({ icon, className = 'w-4 h-4' }: { icon: string; c
   switch (icon) {
     case 'utensils':
       return <Utensils className={className} />;
+    case 'coffee':
+      return <Coffee className={className} />;
+    case 'shopping-cart':
+      return <ShoppingCart className={className} />;
     case 'shopping-bag':
       return <ShoppingBag className={className} />;
     case 'home':
       return <Home className={className} />;
+    case 'zap':
+      return <Zap className={className} />;
+    case 'smartphone':
+      return <Smartphone className={className} />;
     case 'bus':
       return <Bus className={className} />;
     case 'car':
       return <Car className={className} />;
+    case 'plane':
+      return <Plane className={className} />;
+    case 'heart-pulse':
+      return <HeartPulse className={className} />;
+    case 'stethoscope':
+      return <Stethoscope className={className} />;
+    case 'baby':
+      return <Baby className={className} />;
+    case 'graduation-cap':
+      return <GraduationCap className={className} />;
+    case 'dumbbell':
+      return <Dumbbell className={className} />;
+    case 'film':
+      return <Film className={className} />;
+    case 'gift':
+      return <Gift className={className} />;
+    case 'paw-print':
+      return <PawPrint className={className} />;
     case 'sparkles':
       return <Sparkles className={className} />;
+    case 'briefcase':
+      return <Briefcase className={className} />;
     case 'monitor':
       return <Monitor className={className} />;
     case 'landmark':

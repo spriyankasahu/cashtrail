@@ -437,7 +437,7 @@ export function AddRecordModal() {
             <div className="w-9 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700" />
           </div>
           <div className="flex items-center justify-between px-4 md:px-6 py-2.5 md:py-4">
-            <h2 id="add-record-title" className="text-base md:text-lg font-bold text-slate-900 dark:text-white font-display">
+            <h2 id="add-record-title" className="text-[17px] md:text-lg font-bold text-slate-900 dark:text-white font-display">
               {editingRecord ? 'Edit record' : 'Add record'}
             </h2>
             <button
@@ -776,17 +776,17 @@ export function AddRecordModal() {
 
             {/* Date & Time */}
             <div className="min-w-0 max-w-full">
-              <label htmlFor="record-datetime" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              <label htmlFor="record-datetime" className="block text-[13px] md:text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                 Date &amp; Time
               </label>
-              <div className="relative min-w-0 max-w-full overflow-hidden rounded-lg">
+              <div className="relative min-w-0 max-w-full overflow-hidden rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus-within:ring-2 focus-within:ring-emerald-500">
                 <Calendar className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none z-10" />
                 <input
                   id="record-datetime"
                   type="datetime-local"
                   value={dateTimeStr}
                   onChange={(e) => setDateTimeStr(e.target.value)}
-                  className="block w-full min-w-0 max-w-full box-border appearance-none h-11 pl-10 pr-3 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 font-mono text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="flex items-center w-full min-w-0 max-w-full box-border appearance-none h-11 pl-10 pr-3 bg-transparent font-sans tabular-nums text-[16px] md:text-sm text-slate-900 dark:text-white focus:outline-none"
                 />
               </div>
             </div>
@@ -853,7 +853,7 @@ export function AddRecordModal() {
             </h3>
 
             <div>
-              <label htmlFor="record-note" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              <label htmlFor="record-note" className="block text-[13px] md:text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                 Note
               </label>
               <textarea
@@ -862,12 +862,12 @@ export function AddRecordModal() {
                 placeholder="Describe your record (e.g., Swiggy dinner, Uber airport)"
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                className="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none"
+                className="w-full px-3.5 py-2.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-[16px] md:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none"
               />
             </div>
 
             <div>
-              <label htmlFor="record-payer" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              <label htmlFor="record-payer" className="block text-[13px] md:text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                 Payer / Merchant
               </label>
               <input
@@ -876,19 +876,19 @@ export function AddRecordModal() {
                 placeholder="e.g., Blue Tokai, Landlord, Employer"
                 value={payer}
                 onChange={(e) => setPayer(e.target.value)}
-                className="w-full h-11 px-3.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full h-11 px-3.5 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-[16px] md:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
               />
             </div>
 
             <div>
-              <label htmlFor="record-payment-type" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              <label htmlFor="record-payment-type" className="block text-[13px] md:text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                 Payment type
               </label>
               <select
                 id="record-payment-type"
                 value={paymentType}
                 onChange={(e) => setPaymentType(e.target.value as PaymentType)}
-                className="w-full h-11 px-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full h-11 px-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-[16px] md:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
               >
                 {PAYMENT_TYPES.map((pt) => (
                   <option key={pt} value={pt}>
@@ -899,14 +899,14 @@ export function AddRecordModal() {
             </div>
 
             <div>
-              <label htmlFor="record-payment-status" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              <label htmlFor="record-payment-status" className="block text-[13px] md:text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                 Payment status
               </label>
               <select
                 id="record-payment-status"
                 value={paymentStatus}
                 onChange={(e) => setPaymentStatus(e.target.value as PaymentStatus)}
-                className="w-full h-11 px-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full h-11 px-3 rounded-lg bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 text-[16px] md:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
               >
                 {PAYMENT_STATUSES.map((ps) => (
                   <option key={ps} value={ps}>
@@ -927,8 +927,8 @@ export function AddRecordModal() {
             <button
               type="submit"
               className={`w-full ${
-                vp.keyboardOpen ? 'h-10' : 'h-12'
-              } rounded-2xl bg-[#009965] hover:bg-[#008256] text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 active:scale-[0.98] transition-all cursor-pointer`}
+                vp.keyboardOpen ? 'h-11' : 'h-12'
+              } rounded-2xl bg-[#009965] hover:bg-[#008256] text-white font-semibold text-[16px] shadow-lg shadow-emerald-600/20 active:scale-[0.98] transition-all cursor-pointer`}
             >
               {editingRecord ? 'Save changes' : 'Add record'}
             </button>

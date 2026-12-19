@@ -370,7 +370,7 @@ function CashTrailShell() {
                   setActiveTab('dashboard');
                 }}
                 aria-label="Back to Home"
-                className="sm:hidden min-h-[44px] -ml-2 px-1.5 inline-flex items-center gap-0.5 text-[#009965] dark:text-emerald-400 text-[15px] font-medium active:opacity-60 transition-opacity shrink-0 cursor-pointer"
+                className="sm:hidden min-h-[44px] -ml-2 px-1.5 inline-flex items-center gap-0.5 text-[#009965] dark:text-emerald-400 text-[16px] font-medium active:opacity-60 transition-opacity shrink-0 cursor-pointer"
               >
                 <ChevronLeft className="w-5 h-5" strokeWidth={2.3} />
                 <span>Home</span>
@@ -382,8 +382,8 @@ function CashTrailShell() {
               onClick={() => setActiveTab('dashboard')}
               className={`${activeTab !== 'dashboard' ? 'hidden sm:flex' : 'flex'} items-center gap-2 shrink-0 cursor-pointer`}
             >
-              <CashTrailLogo size={26} />
-              <span className="font-display font-bold text-[15px] tracking-tight whitespace-nowrap">
+              <CashTrailLogo size={28} />
+              <span className="font-display font-bold text-[17px] sm:text-[15px] tracking-tight whitespace-nowrap">
                 CashTrail
               </span>
             </button>
@@ -391,7 +391,7 @@ function CashTrailShell() {
 
           {/* Mobile Flex-Centered iOS Navigation Title on Sub-Views (never overlaps right controls) */}
           {activeTab !== 'dashboard' && (
-            <div className="sm:hidden flex-1 min-w-0 px-1 text-center truncate text-[15px] font-semibold font-display tracking-tight">
+            <div className="sm:hidden flex-1 min-w-0 px-1 text-center truncate text-[17px] font-semibold font-display tracking-tight">
               {TAB_TITLES[activeTab]}
             </div>
           )}
@@ -422,8 +422,8 @@ function CashTrailShell() {
               title="Switch UI design style"
               value={uiStyle}
               onChange={(e) => setUiStyle(e.target.value as UiStyleId)}
-              className={`h-8 sm:h-9 px-2 sm:px-2.5 text-xs font-medium cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
-                activeTab !== 'dashboard' ? 'max-w-[108px]' : 'max-w-[136px]'
+              className={`h-9 px-2 sm:px-2.5 text-sm sm:text-xs font-medium cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-500 ${
+                activeTab !== 'dashboard' ? 'max-w-[112px]' : 'max-w-[138px]'
               } sm:max-w-none ${ui.inputBase}`}
             >
               {UI_STYLE_OPTIONS.map((opt) => (
@@ -644,7 +644,7 @@ function CashTrailShell() {
               : 'block'
         }`}
       >
-        <div className="grid grid-cols-5 items-center h-[52px] px-2">
+        <div className="grid grid-cols-5 items-center h-[54px] px-2">
           {[
             { id: 'dashboard' as AppTab, label: 'Home', Icon: LayoutDashboard },
             { id: 'records' as AppTab, label: 'Records', Icon: ListOrdered },
@@ -664,8 +664,8 @@ function CashTrailShell() {
                     : 'text-slate-400 dark:text-zinc-500'
                 }`}
               >
-                <Icon className="w-[21px] h-[21px]" strokeWidth={active ? 2.25 : 1.75} />
-                <span className={`text-[10px] tracking-tight ${active ? 'font-semibold' : 'font-medium'}`}>
+                <Icon className="w-[22px] h-[22px]" strokeWidth={active ? 2.25 : 1.75} />
+                <span className={`text-[11px] leading-tight tracking-tight ${active ? 'font-semibold' : 'font-medium'}`}>
                   {label}
                 </span>
               </button>
@@ -699,8 +699,8 @@ function CashTrailShell() {
                 : 'text-slate-400 dark:text-zinc-500'
             }`}
           >
-            <BarChart3 className="w-[21px] h-[21px]" strokeWidth={activeTab === 'analytics' ? 2.25 : 1.75} />
-            <span className={`text-[10px] tracking-tight ${activeTab === 'analytics' ? 'font-semibold' : 'font-medium'}`}>
+            <BarChart3 className="w-[22px] h-[22px]" strokeWidth={activeTab === 'analytics' ? 2.25 : 1.75} />
+            <span className={`text-[11px] leading-tight tracking-tight ${activeTab === 'analytics' ? 'font-semibold' : 'font-medium'}`}>
               Analytics
             </span>
           </button>
@@ -718,11 +718,11 @@ function CashTrailShell() {
             }`}
           >
             <Menu
-              className="w-[21px] h-[21px]"
+              className="w-[22px] h-[22px]"
               strokeWidth={['accounts', 'budgets', 'imports', 'settings'].includes(activeTab) ? 2.25 : 1.75}
             />
             <span
-              className={`text-[10px] tracking-tight ${
+              className={`text-[11px] leading-tight tracking-tight ${
                 ['accounts', 'budgets', 'imports', 'settings'].includes(activeTab) ? 'font-semibold' : 'font-medium'
               }`}
             >

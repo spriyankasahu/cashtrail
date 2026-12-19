@@ -993,13 +993,13 @@ export function DashboardView() {
           {isVisible('last_records') && (
             <article className={`lg:col-span-7 ${ui.card} ${ui.cardPad} flex flex-col`}>
               <div className="flex items-center justify-between mb-3">
-                <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+                <h2 className="text-[16px] sm:text-sm font-semibold text-slate-900 dark:text-white tracking-tight">
                   Recent activity
                 </h2>
                 <button
                   type="button"
                   onClick={() => setActiveTab('records')}
-                  className={`text-xs font-medium ${ui.mutedText} hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1 cursor-pointer`}
+                  className={`text-[13px] sm:text-xs font-medium ${ui.mutedText} hover:text-slate-900 dark:hover:text-white inline-flex items-center gap-1 cursor-pointer`}
                 >
                   All records <ArrowRight className="w-3.5 h-3.5" />
                 </button>
@@ -1037,16 +1037,16 @@ export function DashboardView() {
                           size="sm"
                         />
                         <div className="min-w-0 flex-1">
-                          <div className="text-sm font-medium text-slate-900 dark:text-white truncate">
+                          <div className="text-[15px] sm:text-sm font-medium text-slate-900 dark:text-white truncate leading-snug">
                             {rec.note || cat?.name || 'Transaction'}
                           </div>
-                          <div className="text-xs text-slate-500 dark:text-zinc-400 truncate">
+                          <div className="text-[13px] sm:text-xs text-slate-500 dark:text-zinc-400 truncate mt-0.5">
                             {acc?.name ?? 'Account'} · {formatShortDate(toLocalDateKey(rec.occurredAt))} · {toLocalTimeString(rec.occurredAt)}
                           </div>
                         </div>
                         <div className="text-right shrink-0 flex items-center gap-1.5">
                           <span
-                            className={`text-sm font-semibold font-mono tabular-nums ${
+                            className={`text-[15px] sm:text-sm font-semibold font-mono tabular-nums tracking-[-0.02em] ${
                               rec.type === 'transfer'
                                 ? 'text-sky-600 dark:text-sky-400'
                                 : isPos

@@ -103,7 +103,7 @@ describe('useVisualViewportBounds', () => {
     const el = screen.getByTestId('vp');
     expect(el).toHaveAttribute('data-mobile', 'true');
     expect(el).toHaveAttribute('data-keyboard', 'false');
-    expect(el.style.height).toBe('800px');
+    expect(el.style.height).toBe('');
 
     act(() => {
       mockVv.height = 460;
@@ -122,6 +122,7 @@ describe('useVisualViewportBounds', () => {
     });
 
     expect(el).toHaveAttribute('data-keyboard', 'false');
+    expect(el.style.height).toBe('');
     expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
   });
 });
